@@ -174,7 +174,7 @@ async function openPage(port, scale) {
 async function loadGame(cdp, url) {
   const board = JSON.stringify(sampleLeaderboard());
   await cdp.send('Page.addScriptToEvaluateOnNewDocument', {
-    source: `try{localStorage.clear();localStorage.setItem('stackup.leaderboard',${JSON.stringify(board)});localStorage.setItem('stackup.best','64');}catch(e){}`,
+    source: `try{sessionStorage.setItem('stackup.introPlayed','1');}catch(e){}try{localStorage.clear();localStorage.setItem('stackup.leaderboard',${JSON.stringify(board)});localStorage.setItem('stackup.best','64');}catch(e){}`,
   });
   await cdp.send('Page.navigate', { url });
   await cdp.waitFor(`document.getElementById('ui')?.classList.contains('ready') && !!window.__stackUp`, 15000, 'UI ready');

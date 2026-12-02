@@ -17,4 +17,14 @@ export const UI_CONFIG = {
   /** 데이터 초기화 확인 대기 시간(ms). 지나면 첫 단계로 돌아간다. */
   resetConfirmMs: 3000,
   leaderboardKey: 'stackup.leaderboard',
+  /** 로고 인트로를 이미 봤는지 기록하는 sessionStorage 키 ('1'이면 이 탭 세션에서는 다시 안 보여 준다). */
+  introPlayedKey: 'stackup.introPlayed',
+  /** 인트로 영상이 이 시간(ms) 안에 재생을 시작하지 못하면 포기하고 게임을 보여 준다. */
+  introStartTimeoutMs: 2500,
+  /** 인트로 전체 안전 상한(ms). 어떤 경우에도 이 시간이 지나면 끝낸다. */
+  introMaxMs: 8000,
+  /** 인트로 오버레이 페이드아웃 시간(ms). 모션 줄이기에서는 0. */
+  introFadeMs: 300,
+  /** 건너뛰기 직후 이 시간(ms) 동안 후속 입력(같은 탭의 pointerup/click, 키 반복)을 삼킨다. */
+  introGuardMs: 250,
 } as const;

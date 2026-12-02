@@ -18,6 +18,8 @@ import { StackUpUi } from './ui/StackUpUi';
 import { FrameClock } from './ui/frameClock';
 import { waitForFont } from './ui/fonts';
 import { UI_CONFIG } from './ui/uiConfig';
+import { playLogoIntro } from './ui/logoIntro';
+import introUrl from './assets/devcol-intro.mp4';
 import { track } from './analytics';
 import './ui/ui.css';
 
@@ -69,6 +71,10 @@ if (canvas instanceof HTMLCanvasElement) {
     osReduced = e.matches;
     applyReducedMotion();
   });
+
+  // 로고 인트로(탭 세션당 1회): 게임 부팅을 기다리지 않고 위에 덮는다. 입력은 window 캡처 리스너가 삼키므로
+  // 아래의 게임 리스너보다 먼저 등록하지 않아도 되지만, 부팅 초반에 시작한다.
+  void playLogoIntro({ src: introUrl, reducedMotion: () => effectiveReducedMotion(osReduced, manualReduced) });
 
   /** 이번 판의 결과 (게임 오버 이벤트에서 채움). 제출은 flow.claimSubmit()으로 판당 1회. */
   const result = { score: 0, floors: 0, maxCombo: 0, durationMs: 0 };

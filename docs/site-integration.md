@@ -23,23 +23,25 @@ npm ci && npm run build && bash scripts/verify-build.sh && bash scripts/copy-to-
 - `scripts/copy-to-site.sh`: `dist/`를 `../devcol-site/devcol-build/docs/public/games/stack-up`으로 복사한다. 대상 폴더는 **먼저 `rm -rf`로 지우고** 다시 만든다(옛 해시 파일이 남지 않게). 단 사이트 리포의 `docs` 폴더(`../devcol-site/devcol-build/docs`)가 없으면 아무것도 지우거나 만들지 않고 오류로 종료한다. 현재 사이트 리포에는 `docs/public/games/` 폴더가 아직 없고 스크립트가 `mkdir -p`로 만든다.
 - 사이트에서는 `docs/public/`의 파일이 그대로 루트 경로로 서비스되므로 게임 주소는 `/games/stack-up/index.html`이다. 사이트는 `cleanUrls: true`이지만 `public/` 안의 정적 파일에는 영향이 없으니 `index.html`까지 명시해서 링크한다.
 
-### 산출물 (2026-10-15 실제 빌드, `dist` 합계 124KB)
+### 산출물 (2026-12-03 실제 빌드, `dist` 합계 180KB)
 
 | 파일 | 크기(바이트) |
 |---|---|
-| `index.html` | 4,174 |
-| `assets/index-BkpBTErM.js` | 48,580 |
-| `assets/index-BL1BDdsB.css` | 10,465 |
+| `index.html` | 4,714 |
+| `assets/index-CDtTvEpU.js` | 58,275 |
+| `assets/index-xxv_QFm_.css` | 12,055 |
 | `assets/geist-latin-wght-normal-BgDaEnEv.woff2` | 29,400 |
 | `assets/devcol-logo-COrzzs1X.png` | 6,129 |
 | `assets/devcol-logo-dark-Dbfvftzb.png` | 6,284 |
+| `assets/devcol-intro-Dz2jDQQ0.mp4` | 44,465 |
 | `licenses/Geist-OFL-LICENSE.txt` | 4,486 |
 
 해시 부분은 빌드마다 바뀔 수 있다. 위 목록은 구조를 보여주는 용도다.
 
 - 상대 경로(`vite.config.ts`의 `base: './'`): `dist/index.html`의 JS/CSS/아이콘 참조가 모두 `./assets/...`라서 `/games/stack-up/` 같은 하위 경로에서 그대로 동작한다. 절대 경로(`/assets/...`)는 쓰지 않는다.
-- 외부 CDN 없음: 빌드된 `index.html`, JS, CSS에 `http(s)://` 문자열이 하나도 없다. 폰트와 이미지, 소리(전부 WebAudio 합성, 오디오 파일 없음)가 모두 `dist` 안에 있다.
+- 외부 CDN 없음 (온라인 리더보드 API `https://a.devcol.net/lb` 호출만 예외). 폰트와 이미지, 로고 인트로 영상, 소리(전부 WebAudio 합성, 오디오 파일 없음)가 모두 `dist` 안에 있다.
 - `licenses/Geist-OFL-LICENSE.txt`는 `public/licenses/`에서 빌드 때 `dist/licenses/`로 복사된다. 복사 시 이 파일을 **빼지 말 것**.
+- 로고 인트로(`assets/devcol-intro-*.mp4`)는 탭 세션당 한 번 재생되고(sessionStorage), 서버 쪽 처리 없이 정적 파일 그대로 서비스된다. 영상은 처음 재생할 때만 내려받는다.
 - 서버가 정적 파일만 주면 된다. 서버 쪽 설정(헤더, 리라이트)은 필요 없다.
 
 ## 3. VitePress 임베드
@@ -158,7 +160,7 @@ Stack Up is a one-button tower stacking game. A block slides back and forth acro
 
 #### Dev notes
 
-- All the sound is synthesized with WebAudio oscillators and noise, including the sound effects and the step-sequenced background music (A minor pentatonic, 108 BPM). There are no audio files, which is part of why the whole build is 124KB.
+- All the sound is synthesized with WebAudio oscillators and noise, including the sound effects and the step-sequenced background music (A minor pentatonic, 108 BPM). There are no audio files, so the whole build, including a 44KB logo intro video, is about 180KB.
 - The neon look comes from a starfield and gradient background with glowing blocks. The glow isn't drawn with `shadowBlur` every frame. It's pre-rendered to offscreen canvases and drawn as sprites, and particles are pooled, which keeps it light on phones.
 - The game rules live in a pure TypeScript core that knows nothing about the DOM, canvas, or audio. Randomness comes from a seeded generator and time comes in as `dt`, so the same seed and the same inputs give the same run, and the rules are covered by unit tests.
 - It is built with TypeScript and Vite, with no game engine, framework, or CDN. Source: https://github.com/devcol-main/Stack-Up
@@ -197,7 +199,7 @@ Stack Up은 버튼 하나로 하는 탑 쌓기 게임이다. 블록이 화면 �
 
 ### 개발 노트 (초안)
 
-- 사운드는 모두 합성이다. WebAudio 오실레이터와 노이즈로 효과음과 8분음표 스텝 시퀀서 BGM(A 마이너 펜타토닉, 108 BPM)을 만들었고, 오디오 파일이 하나도 없다. 덕분에 빌드 전체가 124KB다.
+- 사운드는 모두 합성이다. WebAudio 오실레이터와 노이즈로 효과음과 8분음표 스텝 시퀀서 BGM(A 마이너 펜타토닉, 108 BPM)을 만들었고, 오디오 파일이 하나도 없어서 빌드 전체가 44KB 로고 인트로 영상을 포함해도 약 180KB다.
 - 네온 비주얼: 별과 그라디언트 배경에 네온 글로우 블록. 글로우는 매 프레임 `shadowBlur`로 그리지 않고 오프스크린 캔버스에 미리 그려 둔 스프라이트로 그려서 모바일에서도 가볍다. 입자는 풀링한다.
 - 결정론적 코어: 게임 규칙(`src/core`)은 DOM, Canvas, Audio를 전혀 모르는 순수 TypeScript이고, 난수는 시드 기반이며 시간은 dt로만 받는다. 같은 시드와 입력이면 결과가 같아서 규칙을 단위 테스트로 검증한다.
 - 외부 엔진, 프레임워크, CDN 없이 TypeScript와 Vite로 만들었다.

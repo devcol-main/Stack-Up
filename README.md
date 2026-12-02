@@ -25,6 +25,8 @@ A one-tap neon stacking game. A block slides back and forth; tap to drop it, and
 | `M` | Mute / unmute everything |
 | `Esc` | Close the options panel |
 
+A short DevCol logo intro plays once per browser tab session (tap or press any key to skip). Reloading in the same tab does not replay it.
+
 The Options button opens a panel for BGM and SFX (on/off and volume), reduced motion, and a two-step reset of your best score and Top 10. While the panel is open, game input is ignored.
 
 ### Rules
@@ -129,7 +131,7 @@ The leaderboard sits behind the `LeaderboardService` interface (`OnlineLeaderboa
 
 ### Size
 
-The production build is **124 KB** including the font and logo (no audio files), checked against a 300 KB limit in CI.
+The production build is **180 KB** including the font, logo and the 44 KB intro video (no audio files), checked against a 300 KB limit in CI.
 
 ### Screenshots and GIF
 
